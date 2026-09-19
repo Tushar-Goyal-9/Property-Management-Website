@@ -6,15 +6,24 @@ const useAuthStore = create((set) => ({
   isLoading: true, // Start with true
   error: null,
 
-checkAuth: async () => {
-  try {
-    const { data } = await api.get('/auth/me');
-    set({ user: data, isLoading: false });
-  } catch {
-    // Normal for guests – don't set a global error
-    set({ user: null, isLoading: false });
-  }
-},
+  checkAuth: async () => {
+    const token = localStorage.getItem('token');
+
+    // Fast-path for guests: if no token exists, unblock UI immediately
+    if (!token) {
+      set({ user: null, isLoading: false });
+      return;
+    }
+
+    try {
+      const { data } = await api.get('/auth/me');
+      set({ user: data, isLoading: false });
+    } catch {
+      // Token invalid or expired - clear token and unblock UI
+      localStorage.removeItem('token');
+      set({ user: null, isLoading: false });
+    }
+  },
 
   login: async (email, password) => {
     try {

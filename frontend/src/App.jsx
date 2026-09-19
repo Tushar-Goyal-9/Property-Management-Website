@@ -90,7 +90,7 @@ function App() {
         </AnimatePresence>
       </main>
       <Footer />
-      <Chatbot />
+      {/* <Chatbot /> */}
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} closeOnClick pauseOnHover />
     </div>
   );
