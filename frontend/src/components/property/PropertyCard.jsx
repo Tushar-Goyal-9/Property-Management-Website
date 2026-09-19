@@ -28,7 +28,7 @@ const getCachedWishlist = async (hasUser) => {
   return wishlistPromise;
 };
 
-const PropertyCard = ({ property }) => {
+const PropertyCard = ({ property, compact = false }) => {
   const { user } = useAuthStore();
   const navigate = useNavigate();
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -105,7 +105,11 @@ const PropertyCard = ({ property }) => {
 
       <Link to={`/property/${property._id}`} className="block flex-grow flex flex-col">
         {/* Image Container */}
-        <div className="relative aspect-[16/11] overflow-hidden bg-slate-100 shrink-0">
+        <div
+  className={`relative overflow-hidden bg-slate-100 shrink-0 ${
+    compact ? 'aspect-[16/9]' : 'aspect-[16/11]'
+  }`}
+>
           <img
             src={property.images?.[0] || '/placeholder.jpg'}
             alt={property.title}
@@ -127,7 +131,7 @@ const PropertyCard = ({ property }) => {
         </div>
 
         {/* Card Body */}
-        <div className="p-5 flex-grow flex flex-col justify-between">
+        <div className={`${compact ? 'p-4' : 'p-5'} flex-grow flex flex-col justify-between`}>
           <div>
             {/* Location */}
             <div className="flex items-center gap-1.5 text-slate-400 text-[11px] font-semibold uppercase tracking-wider mb-2">
@@ -172,7 +176,7 @@ const PropertyCard = ({ property }) => {
             </div>
           </div>
 
-          <div className="mt-5 space-y-4">
+          <div className={`${compact ? 'mt-4 space-y-3' : 'mt-5 space-y-4'}`}>
             {/* Contact Agent Button */}
             <button
               onClick={handleContactClick}

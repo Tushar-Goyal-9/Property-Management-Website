@@ -38,6 +38,17 @@ import Wishlist from './pages/Wishlist';
 // Spinner
 import Spinner from './components/common/Spinner';
 
+// Scroll to top
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 300);
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   const location = useLocation();  // ✅ Get current location for key
   const { checkAuth, isLoading } = useAuthStore();
@@ -57,6 +68,7 @@ function App() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
+      <ScrollToTop />
       <main className="flex-grow">
         {/* ✅ AnimatePresence for page transitions */}
         <AnimatePresence mode="wait">
