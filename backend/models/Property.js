@@ -106,3 +106,6 @@ propertySchema.index({ city: 1, price: 1, bedrooms: 1, listingType: 1 });
 
 const Property = mongoose.model('Property', propertySchema);
 export default Property;
+
+
+

@@ -44,8 +44,8 @@ const Footer = () => {
           <div>
             <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase mb-4">Contact</h4>
             <ul className="space-y-2.5 text-sm">
-              <li className="hover:text-white transition-colors duration-150">Email: jainendergoel@gmail.com</li>
-              <li className="hover:text-white transition-colors duration-150">Phone: +91 9356556000</li>
+              <li className="hover:text-white transition-colors duration-150">Email: supportg@gmail.com</li>
+              <li className="hover:text-white transition-colors duration-150">Phone: +91 9000000000</li>
             </ul>
           </div>
         </div>

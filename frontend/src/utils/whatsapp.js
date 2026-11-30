@@ -72,6 +72,6 @@ export const openWhatsApp = (number, message) => {
   
   const encodedMessage = encodeURIComponent(message);
   const url = `https://wa.me/${normalized}?text=${encodedMessage}`;
-  window.open(url, '_blank');
+  window.open(url, '_self');
   return true;
 };
